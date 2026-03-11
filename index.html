@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pontes · Conexões que curam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--terra:#c4622d;--terra-dark:#9e4a1e;--cream:#faf4ec;--warm:#f0e6d3;--gold:#d4a853;--deep:#1c1208;--muted:#7a6a58;--soft:#e8ddd0}
+body{background:var(--cream);font-family:'DM Sans',sans-serif;color:var(--deep);overflow-x:hidden}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:rgba(250,244,236,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(196,98,45,0.1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--terra)}
+.logo span{color:var(--deep)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.nav-link{font-size:13px;color:var(--muted);text-decoration:none;padding:8px 10px}
+.btn-n{background:var(--terra);color:white;border:none;padding:10px 18px;border-radius:100px;font-size:13px;font-family:'DM Sans';cursor:pointer}
+.hero{padding:64px 24px 56px;text-align:center;background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(196,98,45,0.08) 0%,transparent 70%)}
+.htag{display:inline-flex;align-items:center;gap:8px;background:rgba(196,98,45,0.08);border:1px solid rgba(196,98,45,0.2);padding:6px 16px;border-radius:100px;font-size:13px;color:var(--terra);margin-bottom:28px}
+.dot{width:7px;height:7px;background:var(--terra);border-radius:50%;animation:p 2s infinite;flex-shrink:0}
+@keyframes p{0%,100%{opacity:1}50%{opacity:0.3}}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,10vw,76px);font-weight:300;line-height:1.05;margin-bottom:20px}
+h1 em{color:var(--terra);font-style:italic}
+h1 strong{font-weight:600}
+.sub{font-size:17px;color:var(--muted);max-width:480px;margin:0 auto 36px;line-height:1.65;font-weight:300}
+.btn-p{background:var(--terra);color:white;border:none;padding:16px 32px;border-radius:100px;font-size:16px;font-family:'DM Sans';cursor:pointer;font-weight:500;width:100%;max-width:360px;display:block;margin:0 auto 12px}
+.btn-o{background:transparent;color:var(--deep);border:1.5px solid rgba(28,18,8,0.2);padding:15px 32px;border-radius:100px;font-size:15px;font-family:'DM Sans';cursor:pointer;width:100%;max-width:360px;display:block;margin:0 auto;text-decoration:none;text-align:center}
+.stats{display:flex;justify-content:space-around;padding:40px 16px;border-top:1px solid var(--soft);margin-top:48px;flex-wrap:wrap;gap:20px}
+.sn{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--terra);font-weight:600}
+.sl{font-size:12px;color:var(--muted);margin-top:4px;text-align:center}
+.sec{padding:64px 24px}
+.stag{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--terra);margin-bottom:12px}
+.sti{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,7vw,50px);font-weight:300;line-height:1.1;margin-bottom:36px}
+.sti em{color:var(--terra);font-style:italic}
+.card{background:white;border-radius:20px;padding:32px 28px;border:1px solid var(--soft);margin-bottom:16px;position:relative}
+.cnum{font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:300;color:var(--soft);position:absolute;top:12px;right:20px;line-height:1}
+.cico{font-size:28px;margin-bottom:14px}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin-bottom:10px}
+.card p{font-size:14px;color:var(--muted);line-height:1.6}
+.founder{background:var(--deep);border-radius:24px;padding:48px 28px;text-align:center}
+.founder h2{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,5vw,32px);color:white;font-weight:300;margin-bottom:16px;line-height:1.4}
+.founder h2 em{color:var(--gold);font-style:italic}
+.founder p{font-size:15px;color:rgba(250,244,236,0.65);line-height:1.75;font-style:italic}
+.fname{margin-top:24px;font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:2px}
+.chat-sec{background:white;padding:64px 24px}
+.chat{display:flex;flex-direction:column;gap:14px;margin-top:36px}
+.msg{padding:14px 18px;border-radius:18px;font-size:15px;line-height:1.5;max-width:88%}
+.them{background:var(--warm);border-bottom-left-radius:4px}
+.me{background:var(--terra);color:white;border-bottom-right-radius:4px;align-self:flex-end}
+.mn{font-size:10px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.pkg{border-radius:24px;padding:32px 24px;margin-bottom:16px;border:2px solid var(--soft);background:white}
+.pkg.destaque{border-color:var(--terra);background:linear-gradient(135deg,#fff8f4,white)}
+.pkg.premium{border-color:#7a4a2d;background:linear-gradient(135deg,#1c1208,#2d1a0e)}
+.pkg.wpp{border-color:#25d366;background:linear-gradient(135deg,#f0fff4,white)}
+.badge{display:inline-block;background:var(--terra);color:white;font-size:11px;padding:4px 14px;border-radius:100px;margin-bottom:14px;font-weight:500}
+.badge-wpp{display:inline-block;background:#25d366;color:white;font-size:11px;padding:4px 14px;border-radius:100px;margin-bottom:14px;font-weight:500}
+.pkg-nome{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;margin-bottom:4px}
+.pkg.premium .pkg-nome{color:white}
+.pkg-tempo{font-size:13px;color:var(--muted);margin-bottom:18px}
+.pkg.premium .pkg-tempo{color:rgba(250,244,236,0.5)}
+.pkg-preco{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;color:var(--terra);line-height:1}
+.pkg.wpp .pkg-preco{color:#128c4a}
+.pkg.premium .pkg-preco{color:var(--gold)}
+.pkg-mercado{font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:20px}
+.pkg.premium .pkg-mercado{color:rgba(250,244,236,0.4)}
+.pkg-items{list-style:none;margin-bottom:24px}
+.pkg-items li{font-size:14px;padding:8px 0;border-bottom:1px solid var(--soft);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.pkg.premium .pkg-items li{border-color:rgba(255,255,255,0.1);color:rgba(250,244,236,0.85)}
+.pkg-items li::before{content:'✓';color:var(--terra);font-weight:bold;flex-shrink:0;margin-top:1px}
+.pkg.wpp .pkg-items li::before{color:#25d366}
+.pkg.premium .pkg-items li::before{color:var(--gold)}
+.btn-pkg{width:100%;padding:14px;border-radius:100px;font-size:15px;font-family:'DM Sans';cursor:pointer;font-weight:500;border:none;background:var(--terra);color:white}
+.pkg.wpp .btn-pkg{background:#25d366}
+.pkg.premium .btn-pkg{background:var(--gold);color:var(--deep)}
+/* SEÇÃO WHATSAPP */
+.wpp-sec{background:var(--deep);padding:64px 24px;text-align:center}
+.wpp-sec h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,6vw,44px);color:white;font-weight:300;margin-bottom:14px;line-height:1.2}
+.wpp-sec h2 em{color:#4cd964;font-style:italic}
+.wpp-sec .desc{color:rgba(250,244,236,0.6);font-size:15px;margin-bottom:16px;line-height:1.65;max-width:440px;margin-left:auto;margin-right:auto}
+.wpp-aviso{background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.25);border-radius:14px;padding:16px 20px;margin:0 auto 32px;max-width:440px;font-size:13px;color:rgba(250,244,236,0.75);line-height:1.65;text-align:left}
+.wpp-aviso strong{color:#4cd964}
+.btn-wpp{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:white;border:none;padding:16px 32px;border-radius:100px;font-size:16px;font-family:'DM Sans';cursor:pointer;font-weight:500;width:100%;max-width:360px;text-decoration:none}
+.cta{text-align:center;padding:72px 24px;background:linear-gradient(180deg,var(--cream) 0%,var(--warm) 100%)}
+.cta h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,8vw,54px);font-weight:300;margin-bottom:16px;line-height:1.1}
+.cta h2 em{color:var(--terra);font-style:italic}
+.cta p{color:var(--muted);font-size:16px;margin-bottom:32px}
+footer{background:var(--deep);padding:48px 24px;text-align:center}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:28px;color:white}
+.flogo span{color:var(--terra)}
+.fsub{color:rgba(250,244,236,0.4);font-size:13px;margin-top:8px}
+.flink{color:rgba(250,244,236,0.5);font-size:13px;text-decoration:none;display:inline-block;margin-top:20px;padding-bottom:2px;border-bottom:1px solid rgba(250,244,236,0.2)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(28,18,8,0.75);z-index:200;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--cream);border-radius:28px 28px 0 0;padding:40px 28px 52px;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;animation:su .3s ease}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:8px}
+.modal>p{color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.6}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.fg input,.fg select{width:100%;padding:14px 16px;border:1.5px solid var(--soft);border-radius:12px;font-size:15px;font-family:'DM Sans';color:var(--deep);background:white;outline:none;-webkit-appearance:none}
+.fg input:focus,.fg select:focus{border-color:var(--terra)}
+.fg input[readonly]{background:#f5f0eb;color:var(--muted)}
+.bar{width:48px;height:4px;background:var(--soft);border-radius:100px;margin:0 auto 24px}
+.succ{text-align:center;padding:16px 0}
+.succ-ico{font-size:52px;margin-bottom:16px}
+.succ h3{font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:8px}
+.succ p{color:var(--muted);font-size:14px;line-height:1.65}
+.wpp-info{background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);border-radius:12px;padding:14px 16px;font-size:13px;color:#128c4a;line-height:1.6;margin-bottom:20px}
+.wpp-info strong{color:#0a6b30}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Pontes<span>.</span></div>
+  <div class="nav-r">
+    <a href="guia.html" class="nav-link">Quero ser Guia →</a>
+    <button class="btn-n" onclick="document.getElementById('pacotes').scrollIntoView({behavior:'smooth'})">Ver pacotes</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="htag"><div class="dot"></div>Para quem está passando por algo difícil</div>
+  <h1>Alguém já<br/><em>sobreviveu</em> ao<br/>que você <strong>vive.</strong></h1>
+  <p class="sub">Conectamos você com pessoas reais que superaram o mesmo desafio. Não é terapia — é experiência humana vivida, compartilhada com cuidado e respeito.</p>
+  <button class="btn-p" onclick="document.getElementById('pacotes').scrollIntoView({behavior:'smooth'})">Ver os pacotes 🌉</button>
+  <a href="guia.html" class="btn-o">Tenho uma história para contar →</a>
+  <div class="stats">
+    <div><div class="sn">R$24</div><div class="sl">A partir de</div></div>
+    <div><div class="sn">100%</div><div class="sl">Pessoas reais</div></div>
+    <div><div class="sn">1:1</div><div class="sl">Atendimento individual</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="stag">Como funciona</div>
+  <div class="sti">Simples como<br/><em>uma conversa</em></div>
+  <div class="card"><div class="cnum">1</div><div class="cico">✍️</div><h3>Você escolhe seu pacote</h3><p>Seleciona o formato e o tempo que precisa. Sem burocracia, sem complicação e sem julgamentos.</p></div>
+  <div class="card"><div class="cnum">2</div><div class="cico">📧</div><h3>Você recebe um e-mail</h3><p>Em até 24 horas você receberá um e-mail com o perfil do seu Guia e um link para escolher o melhor dia e horário.</p></div>
+  <div class="card"><div class="cnum">3</div><div class="cico">💬</div><h3>A sessão acontece</h3><p>Uma conversa individual — por texto ou videochamada. Privada, acolhedora, com alguém que realmente viveu o que você está vivendo.</p></div>
+</div>
+
+<div style="padding:0 24px">
+  <div class="founder">
+    <div style="font-size:44px;margin-bottom:18px">🕯️</div>
+    <h2>Criado por quem também<br/><em>precisou de uma ponte</em></h2>
+    <p>"Aos 14 anos, minha mãe desapareceu. Não havia ninguém que tivesse passado pelo mesmo para me dizer que era possível seguir em frente. Criei a Pontes para que ninguém precise carregar essa dor sozinho, sem saber que existe um caminho do outro lado."</p>
+    <div class="fname">— Fundador da Pontes · Caraguatatuba, SP</div>
+  </div>
+</div>
+
+<div class="chat-sec">
+  <div class="stag">Como é a sessão</div>
+  <div class="sti">Uma conversa<br/><em>que muda algo</em></div>
+  <div class="chat">
+    <div class="msg them"><div class="mn">Seu Guia</div>Olá. Recebi sua história e quero que saiba: eu estive exatamente onde você está agora.</div>
+    <div class="msg me">Não sei nem por onde começar. Parece que ninguém entende o que sinto.</div>
+    <div class="msg them"><div class="mn">Seu Guia</div>Eu entendo. Não porque li sobre isso — porque vivi. Pode começar por onde quiser, no seu tempo.</div>
+    <div class="msg me">Isso já me alivia muito. Obrigado.</div>
+    <div style="text-align:center;padding:18px 0;color:var(--muted);font-size:14px;font-style:italic">Sessão individual · Google Meet · Total privacidade 🌿</div>
+  </div>
+</div>
+
+<div class="sec" id="pacotes">
+  <div class="stag">Nossos pacotes</div>
+  <div class="sti">Escolha o formato<br/><em>que faz sentido pra você</em></div>
+
+  <div class="pkg wpp">
+    <div class="badge-wpp">💬 Sem câmera · Só por texto</div>
+    <div class="pkg-nome">Conexão WhatsApp</div>
+    <div class="pkg-tempo">7 dias de troca de mensagens por escrito</div>
+    <div class="pkg-preco">R$24<span style="font-size:22px;font-weight:300">,90</span></div>
+    <div class="pkg-mercado">💡 Ideal para quem tem timidez ou não quer aparecer em vídeo</div>
+    <ul class="pkg-items">
+      <li>7 dias de conversa por escrito via WhatsApp</li>
+      <li>Guia responde em até 24 horas por mensagem</li>
+      <li>Sem vídeo e sem áudio — somente texto</li>
+      <li>Guia selecionado de acordo com seu desafio</li>
+      <li>🔮 Opcional: leitura de Tarô ou Oráculo por texto</li>
+    </ul>
+    <button class="btn-pkg" onclick="abrirModal('Conexão WhatsApp · 7 dias por texto · R$24,90')">Escolher este pacote →</button>
+  </div>
+
+  <div class="pkg">
+    <div class="pkg-nome">Essencial</div>
+    <div class="pkg-tempo">Sessão de 30 minutos por videochamada</div>
+    <div class="pkg-preco">R$39<span style="font-size:22px;font-weight:300">,90</span></div>
+    <div class="pkg-mercado">💡 No mercado custa até R$150 — aqui é 73% mais barato</div>
+    <ul class="pkg-items">
+      <li>30 minutos com seu Guia pelo Google Meet</li>
+      <li>Guia selecionado para o seu desafio</li>
+      <li>Total privacidade</li>
+      <li>🔮 Opcional: leitura de Tarô ou Oráculo</li>
+    </ul>
+    <button class="btn-pkg" onclick="abrirModal('Essencial · 30 minutos · R$39,90')">Escolher este pacote →</button>
+  </div>
+
+  <div class="pkg destaque">
+    <div class="badge">⭐ Mais escolhido</div>
+    <div class="pkg-nome">Completo</div>
+    <div class="pkg-tempo">Sessão de 1 hora por videochamada</div>
+    <div class="pkg-preco">R$69<span style="font-size:22px;font-weight:300">,90</span></div>
+    <div class="pkg-mercado">💡 No mercado custa até R$250 — aqui é 72% mais barato</div>
+    <ul class="pkg-items">
+      <li>1 hora com seu Guia pelo Google Meet</li>
+      <li>Guia selecionado para o seu desafio</li>
+      <li>Total privacidade</li>
+      <li>Suporte por e-mail após a sessão</li>
+      <li>🔮 Opcional: leitura de Tarô ou Oráculo</li>
+    </ul>
+    <button class="btn-pkg" onclick="abrirModal('Completo · 1 hora · R$69,90')">Escolher este pacote →</button>
+  </div>
+
+  <div class="pkg premium">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(212,168,83,0.15);border:1px solid rgba(212,168,83,0.3);padding:5px 12px;border-radius:100px;font-size:12px;color:var(--gold);margin-bottom:16px">🔮 Tarô e Oráculo incluídos</div>
+    <div class="pkg-nome">Transformação</div>
+    <div class="pkg-tempo">Sessão de 2 horas por videochamada</div>
+    <div class="pkg-preco">R$119<span style="font-size:22px;font-weight:300">,90</span></div>
+    <div class="pkg-mercado">💡 No mercado custa até R$400 — aqui é 70% mais barato</div>
+    <ul class="pkg-items">
+      <li>2 horas com seu Guia pelo Google Meet</li>
+      <li>Guia selecionado para o seu desafio</li>
+      <li>🔮 Leitura de Tarô e Oráculo já incluída</li>
+      <li>Total privacidade</li>
+      <li>Suporte por e-mail após a sessão</li>
+      <li>Sessão de acompanhamento com desconto especial</li>
+    </ul>
+    <button class="btn-pkg" onclick="abrirModal('Transformação · 2 horas + Tarô e Oráculo · R$119,90')">Escolher este pacote →</button>
+  </div>
+</div>
+
+<!-- SEÇÃO WHATSAPP -->
+<div class="wpp-sec">
+  <div style="font-size:44px;margin-bottom:18px">💬</div>
+  <h2>Quer se cadastrar ou tirar<br/>dúvidas pelo <em>WhatsApp?</em></h2>
+  <p class="desc">Fale diretamente com a gente! Estamos aqui para te ajudar a escolher o melhor caminho com toda a atenção e carinho que você merece.</p>
+  <div class="wpp-aviso">
+    ⏰ <strong>Aviso importante:</strong> Respondemos com muito carinho todas as mensagens. Por conta do volume de atendimentos, o retorno pode levar <strong>até 24 horas.</strong> Prometemos que nenhuma mensagem fica sem resposta! 🧡
+  </div>
+  <button class="btn-wpp" onclick="abrirWpp()">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Falar pelo WhatsApp
+  </button>
+</div>
+
+<div class="cta">
+  <h2>Você não precisa<br/><em>carregar isso sozinho.</em></h2>
+  <p>Sua ponte está esperando por você.</p>
+  <button class="btn-p" onclick="document.getElementById('pacotes').scrollIntoView({behavior:'smooth'})">Ver os pacotes 🌉</button>
+</div>
+
+<footer>
+  <div class="flogo">Pontes<span>.</span></div>
+  <div class="fsub">Conectando experiências. Curando humanidades.</div><br/>
+  <a href="guia.html" class="flink">Quero ser um Guia →</a>
+  <div style="margin-top:24px;font-size:11px;color:rgba(250,244,236,0.2)">© 2025 Pontes · Caraguatatuba, SP · Brasil</div>
+</footer>
+
+<!-- MODAL CADASTRO -->
+<div class="overlay" id="modal" onclick="if(event.target===this)fecharModal()">
+  <div class="modal">
+    <div class="bar"></div>
+    <div id="form-c">
+      <h2>Encontre sua ponte 🌉</h2>
+      <p>Preencha os dados abaixo. Em até <strong>24 horas</strong> você receberá um e-mail com o perfil do seu Guia e o link para agendar sua sessão.</p>
+      <div class="fg"><label>Pacote selecionado</label><input id="pacote-info" readonly/></div>
+      <div class="fg"><label>Seu nome completo</label><input id="nome" placeholder="Como podemos te chamar?"/></div>
+      <div class="fg"><label>Seu e-mail</label><input id="email" type="email" placeholder="seu@email.com"/></div>
+      <div class="fg"><label>Seu telefone / WhatsApp</label><input id="tel" type="tel" placeholder="(00) 00000-0000"/></div>
+      <div class="fg"><label>Qual é o seu desafio?</label>
+        <select id="desafio">
+          <option value="">Selecione...</option>
+          <option>Luto / Perda de alguém</option>
+          <option>Ansiedade / Depressão</option>
+          <option>Burnout / Esgotamento</option>
+          <option>Solidão / Isolamento</option>
+          <option>Divórcio / Separação</option>
+          <option>Recomeço de carreira</option>
+          <option>Dependência / Vícios</option>
+          <option>Doença própria ou familiar</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="fg" id="tarot-row">
+        <label>🔮 Deseja leitura de Tarô ou Oráculo?</label>
+        <select id="tarot">
+          <option value="Não">Não, obrigado</option>
+          <option value="Sim">Sim, gostaria de incluir</option>
+        </select>
+      </div>
+      <button class="btn-p" id="btn-env" onclick="enviarForm()">Quero minha ponte ✨</button>
+    </div>
+    <div class="succ" id="succ" style="display:none">
+      <div class="succ-ico">🌉</div>
+      <h3>Cadastro recebido!</h3>
+      <p>Em até <strong>24 horas</strong> você receberá um e-mail em <strong id="email-conf"></strong> com o perfil do seu Guia e o link para escolher o horário da sessão. Fique de olho na caixa de entrada! 💛</p>
+      <button class="btn-p" style="margin-top:28px" onclick="fecharModal()">Perfeito, obrigado!</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL WHATSAPP -->
+<div class="overlay" id="modal-wpp" onclick="if(event.target===this)fecharWpp()">
+  <div class="modal">
+    <div class="bar"></div>
+    <h2>Falar pelo WhatsApp 💬</h2>
+    <p>Preencha seus dados abaixo. Sua mensagem chegará preenchida automaticamente para nós no WhatsApp — é só enviar!</p>
+    <div class="wpp-info">
+      ⏰ <strong>Aviso importante:</strong> Respondemos com muito carinho todas as mensagens. O retorno pode levar <strong>até 24 horas.</strong> Prometemos que nenhuma mensagem fica sem resposta! 🧡
+    </div>
+    <div class="fg"><label>Seu nome completo</label><input id="wpp-nome" placeholder="Como podemos te chamar?"/></div>
+    <div class="fg"><label>Seu telefone / WhatsApp</label><input id="wpp-tel" type="tel" placeholder="(00) 00000-0000"/></div>
+    <div class="fg"><label>Seu e-mail</label><input id="wpp-email" type="email" placeholder="seu@email.com"/></div>
+    <button class="btn-wpp" style="border:none;border-radius:100px;padding:16px;font-size:16px;font-weight:500;width:100%;cursor:pointer;margin-top:8px" onclick="irParaWpp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Continuar no WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+const _n = atob('NTUxMjk4ODI4ODkzMA==');
+function abrirModal(p){
+  document.getElementById('pacote-info').value=p||'';
+  document.getElementById('tarot-row').style.display=p&&p.includes('Transformação')?'none':'block';
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function fecharModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+  document.getElementById('form-c').style.display='block';
+  document.getElementById('succ').style.display='none';
+  const b=document.getElementById('btn-env');
+  b.textContent='Quero minha ponte ✨';b.disabled=false;
+}
+function abrirWpp(){
+  document.getElementById('modal-wpp').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function fecharWpp(){
+  document.getElementById('modal-wpp').classList.remove('open');
+  document.body.style.overflow='';
+}
+function irParaWpp(){
+  const nome=document.getElementById('wpp-nome').value.trim();
+  const tel=document.getElementById('wpp-tel').value.trim();
+  const email=document.getElementById('wpp-email').value.trim();
+  if(!nome)return alert('Por favor, informe seu nome!');
+  const msg=`Olá! 👋 Vim do site Pontes.\n\n📋 *Meus dados:*\n• Nome: ${nome}\n• Telefone: ${tel||'Não informado'}\n• E-mail: ${email||'Não informado'}\n\nGostaria de tirar dúvidas e saber mais sobre os pacotes. 😊`;
+  window.open('https://wa.me/'+_n+'?text='+encodeURIComponent(msg),'_blank');
+  fecharWpp();
+}
+async function enviarForm(){
+  const nome=document.getElementById('nome').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const tel=document.getElementById('tel').value.trim();
+  const desafio=document.getElementById('desafio').value;
+  const pacote=document.getElementById('pacote-info').value;
+  const tarotRow=document.getElementById('tarot-row');
+  const tarot=tarotRow.style.display!=='none'?document.getElementById('tarot').value:'Incluído no pacote';
+  if(!nome||!email||!desafio)return alert('Por favor, preencha todos os campos!');
+  const btn=document.getElementById('btn-env');
+  btn.textContent='Enviando...';btn.disabled=true;
+  try{
+    await fetch('https://formspree.io/f/xlgpbnkz',{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({tipo:'🌉 NOVO CLIENTE — Pontes',nome,email,tel,desafio,pacote,tarot})
+    });
+  }catch(e){}
+  document.getElementById('email-conf').textContent=email;
+  document.getElementById('form-c').style.display='none';
+  document.getElementById('succ').style.display='block';
+}
+</script>
+</body>
+</html>
